@@ -463,9 +463,24 @@ const CORE: Record<string, Partial<Record<Lang, CoreText>>> = {
       benefits: 'ரூ. 12,000 (தவணைகளில்) கர்ப்பகால உதவி மற்றும் ஊட்டச்சத்து கிட்.',
       offlineApply: 'அருகிலுள்ள முதன்மை சுகாதார மையம் (PHC), ஊராட்சி / அங்கன்வாடி மூலம் விண்ணப்பிக்கவும்.',
     },
-    hi: { schemeName: 'Tamil Nadu Muvalur Maternity Assistance', description: 'Tamil Nadu state maternity aid for poor women.', benefits: 'Rs. 12,000 maternity aid in instalments.', offlineApply: 'Apply at nearest PHC / Anganwadi in Tamil Nadu.' },
-    ml: { schemeName: 'Tamil Nadu Muvalur Maternity Assistance', description: 'Tamil Nadu state maternity aid for poor women.', benefits: 'Rs. 12,000 maternity aid in instalments.', offlineApply: 'Apply at nearest PHC / Anganwadi in Tamil Nadu.' },
-    te: { schemeName: 'Tamil Nadu Muvalur Maternity Assistance', description: 'Tamil Nadu state maternity aid for poor women.', benefits: 'Rs. 12,000 maternity aid in instalments.', offlineApply: 'Apply at nearest PHC / Anganwadi in Tamil Nadu.' },
+    hi: {
+      schemeName: 'तमिलनाडु मुवलूर रामामिरथम अम्मैयार मातृत्व सहायता योजना',
+      description: 'तमिलनाडु में गरीब गर्भवती महिलाओं को नकद सहायता और पोषण सहयोग।',
+      benefits: 'किश्तों में रु. 12,000 मातृत्व सहायता और पोषण किट।',
+      offlineApply: 'तमिलनाडु में नजदीकी PHC, पंचायत या आंगनवाड़ी केंद्र के माध्यम से आवेदन करें।',
+    },
+    ml: {
+      schemeName: 'തമിഴ്നാട് മൂവലൂർ രാമാമിർതം അമ്മയ്യാർ പ്രസവ സഹായ പദ്ധതി',
+      description: 'തമിഴ്നാട്ടിലെ നിർദ്ധന ഗർഭിണികൾക്ക് സാമ്പത്തിക സഹായവും പോഷകാഹാര പിന്തുണയും.',
+      benefits: 'ഗഡുക്കളായി രൂ. 12,000 പ്രസവ സഹായവും പോഷകാഹാര കിറ്റും.',
+      offlineApply: 'തമിഴ്നാട്ടിലെ അടുത്തുള്ള PHC, പഞ്ചായത്ത് അല്ലെങ്കിൽ അങ്കണവാടി വഴി അപേക്ഷിക്കുക.',
+    },
+    te: {
+      schemeName: 'తమిళనాడు మూవలూర్ రామామిర్థం అమ్మయ్యార్ ప్రసూతి సహాయ పథకం',
+      description: 'తమిళనాడులో పేద గర్భిణీ స్త్రీలకు ఆర్థిక సహాయం మరియు పోషకాహార మద్దతు.',
+      benefits: 'విడతల వారీగా రూ. 12,000 ప్రసూతి సహాయం మరియు పోషకాహార కిట్.',
+      offlineApply: 'తమిళనాడులో దగ్గరలోని PHC, పంచాయతీ లేదా అంగన్‌వాడీ ద్వారా దరఖాస్తు చేసుకోండి.',
+    },
   },
   'tn-free-bus': {
     ta: {
@@ -474,9 +489,24 @@ const CORE: Record<string, Partial<Record<Lang, CoreText>>> = {
       benefits: 'தமிழ்நாட்டில் அரசு நகர பேருந்துகளில் பெண்கள் மற்றும் மூன்றாம் பாலினத்தவருக்கு இலவச பயணம்.',
       offlineApply: 'பேருந்தில் ஏறும்போது புகைப்படம் கொண்ட ஐடியை காட்டினால் போதும்.',
     },
-    hi: { schemeName: 'Tamil Nadu Free Bus Pass for Women', description: 'Free bus travel for women in TN govt buses.', benefits: 'Zero-fare travel for women in TN govt town buses.', offlineApply: 'Show photo ID while boarding in Tamil Nadu.' },
-    ml: { schemeName: 'Tamil Nadu Free Bus Pass for Women', description: 'Free bus travel for women in TN govt buses.', benefits: 'Zero-fare travel for women in TN govt town buses.', offlineApply: 'Show photo ID while boarding in Tamil Nadu.' },
-    te: { schemeName: 'Tamil Nadu Free Bus Pass for Women', description: 'Free bus travel for women in TN govt buses.', benefits: 'Zero-fare travel for women in TN govt town buses.', offlineApply: 'Show photo ID while boarding in Tamil Nadu.' },
+    hi: {
+      schemeName: 'तमिलनाडु महिलाओं के लिए मुफ्त बस यात्रा योजना',
+      description: 'तमिलनाडु सरकार की शहरी बसों में महिलाओं के लिए मुफ्त यात्रा।',
+      benefits: 'तमिलनाडु में सरकारी शहरी बसों में महिलाओं और ट्रांसजेंडर व्यक्तियों के लिए शून्य-किराया यात्रा।',
+      offlineApply: 'तमिलनाडु में बस में चढ़ते समय फोटो पहचान पत्र दिखाएं।',
+    },
+    ml: {
+      schemeName: 'തമിഴ്നാട് സ്ത്രീകൾക്കുള്ള സൗജന്യ ബസ് യാത്രാ പദ്ധതി',
+      description: 'തമിഴ്നാട് സർക്കാർ നഗര ബസുകളിൽ സ്ത്രീകൾക്ക് സൗജന്യ യാത്ര.',
+      benefits: 'തമിഴ്നാട്ടിലെ സർക്കാർ നഗര ബസുകളിൽ സ്ത്രീകൾക്കും ട്രാൻസ്ജെൻഡർ വ്യക്തികൾക്കും സൗജന്യ യാത്ര.',
+      offlineApply: 'തമിഴ്നാട്ടിൽ ബസിൽ കയറുമ്പോൾ ഫോട്ടോ പതിച്ച തിരിച്ചറിയൽ കാർഡ് കാണിക്കുക.',
+    },
+    te: {
+      schemeName: 'తమిళనాడు మహిళలకు ఉచిత బస్సు ప్రయాణ పథకం',
+      description: 'తమిళనాడు ప్రభుత్వ పట్టణ బస్సుల్లో మహిళలకు ఉచిత ప్రయాణం.',
+      benefits: 'తమిళనాడులోని ప్రభుత్వ పట్టణ బస్సుల్లో మహిళలు మరియు ట్రాన్స్‌జెండర్ వ్యక్తులకు ఉచిత ప్రయాణం.',
+      offlineApply: 'తమిళనాడులో బస్సు ఎక్కేటప్పుడు ఫోటో గుర్తింపు కార్డు చూపించండి.',
+    },
   },
 };
 

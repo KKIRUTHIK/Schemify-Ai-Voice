@@ -73,4 +73,6 @@ export interface Message {
   sender: Sender;
   text: string;
   ts: number;
+  stepId?: string;
+  lang?: Lang;
 }

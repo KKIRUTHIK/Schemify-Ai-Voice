@@ -13,63 +13,67 @@ import {
 } from 'lucide-react';
 import type { Lang, SchemeMatch } from '@/types';
 import { STRINGS } from '@/lib/i18n';
+import { matchReasons, schemeText } from '@/lib/schemeText';
 
 interface Props {
   match: SchemeMatch;
   lang: Lang;
   onListen: (text: string) => void;
-  onBack: () => void;
+  onBack?: () => void;
 }
 
 export function SchemeCard({ match, lang, onListen, onBack }: Props) {
   const s = match.scheme;
   const t = STRINGS[lang];
-  const isTa = lang === 'ta';
+  const localized = schemeText(s, lang);
+  const reasons = matchReasons(match, lang);
+
   const [expanded, setExpanded] = useState(false);
   const [showDocs, setShowDocs] = useState(false);
   const [showApply, setShowApply] = useState(false);
 
-  const name = isTa ? s.schemeNameTamil : s.schemeName;
-  const desc = isTa ? s.descriptionTamil : s.description;
-  const benefits = isTa ? s.benefitsTamil : s.benefits;
-  const eligibility = isTa ? s.eligibilityTamil : s.eligibilityConditions;
-  const docs = isTa ? s.requiredDocumentsTamil : s.requiredDocuments;
-  const steps = isTa ? s.applicationStepsTamil : s.applicationSteps;
-
-  const listenText = `${name}. ${desc} ${t.benefits}: ${benefits}`;
+  const listenText = `${localized.schemeName}. ${localized.description} ${t.benefits}: ${localized.benefits}`;
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article
+      lang={lang}
+      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-blue-50 px-2 py-0.5 font-medium text-blue-700">
-              {s.governmentLevel === 'central' ? (isTa ? 'மத்திய' : 'Central') : (isTa ? 'மாநிலம்' : 'State')}
+              {s.governmentLevel === 'central' ? t.govCentral : t.govState}
             </span>
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{s.department}</span>
           </div>
-          <h3 className="text-lg font-semibold leading-snug text-slate-900">{name}</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900">
+            {localized.schemeName}
+          </h3>
         </div>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">{localized.description}</p>
 
       <div className="mt-3 rounded-xl bg-blue-50/60 p-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{t.benefits}</p>
-        <p className="mt-1 text-sm text-slate-800">{benefits}</p>
+        <p className="mt-1 text-sm text-slate-800">{localized.benefits}</p>
       </div>
 
-      <div className="mt-3 rounded-xl bg-amber-50/70 p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">{t.matchReason}</p>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
-          {match.reasons.map((r, i) => (
-            <li key={i}>{isTa ? r.ta : r.en}</li>
-          ))}
-        </ul>
-      </div>
+      {reasons.length > 0 && (
+        <div className="mt-3 rounded-xl bg-amber-50/70 p-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">{t.matchReason}</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
+            {reasons.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-3 flex flex-wrap gap-2">
         <button
+          type="button"
           onClick={() => setExpanded((v) => !v)}
           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
@@ -77,18 +81,21 @@ export function SchemeCard({ match, lang, onListen, onBack }: Props) {
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
         <button
+          type="button"
           onClick={() => onListen(listenText)}
           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           <Volume2 size={14} /> {t.listen}
         </button>
         <button
+          type="button"
           onClick={() => setShowDocs((v) => !v)}
           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           <FileText size={14} /> {t.documents}
         </button>
         <button
+          type="button"
           onClick={() => setShowApply((v) => !v)}
           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
@@ -101,7 +108,7 @@ export function SchemeCard({ match, lang, onListen, onBack }: Props) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.eligibility}</p>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
-              {eligibility.map((e, i) => (
+              {localized.eligibility.map((e, i) => (
                 <li key={i}>{e}</li>
               ))}
             </ul>
@@ -113,7 +120,7 @@ export function SchemeCard({ match, lang, onListen, onBack }: Props) {
         <div className="mt-3 border-t border-slate-100 pt-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.documents}</p>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
-            {docs.map((d, i) => (
+            {localized.requiredDocuments.map((d, i) => (
               <li key={i}>{d}</li>
             ))}
           </ul>
@@ -121,13 +128,19 @@ export function SchemeCard({ match, lang, onListen, onBack }: Props) {
       )}
 
       {showApply && (
-        <div className="mt-3 border-t border-slate-100 pt-3">
+        <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.apply}</p>
           <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-700">
-            {steps.map((st, i) => (
+            {localized.applicationSteps.map((st, i) => (
               <li key={i}>{st}</li>
             ))}
           </ol>
+          {localized.offlineApply && (
+            <p className="rounded-lg bg-slate-50 p-2 text-xs text-slate-600">
+              <span className="font-semibold">{t.offlineApplyLabel}: </span>
+              {localized.offlineApply}
+            </p>
+          )}
         </div>
       )}
 
@@ -162,12 +175,15 @@ export function SchemeCard({ match, lang, onListen, onBack }: Props) {
         <p>{t.potentialEligibilityNote}</p>
       </div>
 
-      <button
-        onClick={onBack}
-        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900"
-      >
-        <ArrowLeft size={14} /> {t.backToResults}
-      </button>
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900"
+        >
+          <ArrowLeft size={14} /> {t.backToResults}
+        </button>
+      )}
     </article>
   );
 }
